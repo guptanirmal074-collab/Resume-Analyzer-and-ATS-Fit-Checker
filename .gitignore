@@ -1,0 +1,21 @@
+# Java / Spring Boot
+**/target/
+backend/data/
+*.log
+
+# React / Node
+frontend/node_modules/
+frontend/dist/
+
+# IDE files
+.metadata/
+.settings/
+.classpath
+.project
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+backend/bin/
