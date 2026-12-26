@@ -18,6 +18,9 @@ import com.nimbusds.jose.jwk.source.ImmutableSecret;
 
 @Configuration
 public class SecurityConfig {
+	@Value("${app.cors.allowed-origins:http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174}")
+	private String[] allowedOrigins;
+
 	@Bean
 	PasswordEncoder passwordEncoder() {
 		return new BCryptPasswordEncoder();
@@ -46,12 +49,7 @@ public class SecurityConfig {
 	@Bean
 	CorsConfigurationSource corsConfigurationSource() {
 		CorsConfiguration c = new CorsConfiguration();
-		c.setAllowedOrigins(List.of(
-			    "http://localhost:5173",
-			    "http://127.0.0.1:5173",
-			    "http://localhost:5174",
-			    "http://127.0.0.1:5174"
-			));
+		c.setAllowedOrigins(List.of(allowedOrigins));
 		c.setAllowedMethods(List.of("GET", "POST", "DELETE", "OPTIONS"));
 		c.setAllowedHeaders(List.of("Authorization", "Content-Type"));
 		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

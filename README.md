@@ -4,10 +4,10 @@
 
 ## Windows easiest run
 1. Install **JDK 17+**, **Apache Maven**, **Node.js LTS** and VS Code's **Extension Pack for Java** and **Spring Boot Extension Pack**. Confirm with `java -version`, `mvn -version`, `node -v`.
-2. Double-click `run-backend.bat`. It calls `mvn spring-boot:run` from the correct Maven project root and opens port 8080. The first run downloads dependencies; internet is required.
+2. Double-click `run-backend.bat`. It calls `mvn spring-boot:run` from the correct Maven project root and opens port 8081. The first run downloads dependencies; internet is required.
 3. Double-click `run-frontend.bat`. It installs frontend packages if needed and launches Vite.
 4. Visit http://127.0.0.1:5173 , register and log in. Upload a text-based PDF/DOCX and paste a job description.
-5. If backend startup fails, check the backend window for the **first** error. For `mvn not recognized`, install Maven or correctly set PATH. For port 8080 in use, stop that other server. Stop each server with Ctrl+C.
+5. If backend startup fails, check the backend window for the **first** error. For `mvn not recognized`, install Maven or correctly set PATH. For port 8081 in use, stop that other server. Stop each server with Ctrl+C.
 
 ## Optional MySQL setup
 Default is **file-based H2** (`backend/data/`) so the app starts without MySQL; results remain saved locally. MySQL support is included as an opt-in profile.

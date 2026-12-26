@@ -1,10 +1,10 @@
 import React,{useState}from 'react';
-const API = 'http://localhost:8081/api';
+const API = (import.meta.env.VITE_API_URL || 'http://localhost:8081').replace(/\/$/, '') + '/api';
 console.log("MY API URL:", API);
 export default function App(){
  const[mode,setMode]=useState('login'),[name,setName]=useState(''),[email,setEmail]=useState(''),[password,setPassword]=useState('');
  const[token,setToken]=useState(''),[file,setFile]=useState(null),[jd,setJd]=useState(''),[report,setReport]=useState(null),[history,setHistory]=useState([]),[status,setStatus]=useState(''),[busy,setBusy]=useState(false);
- async function request(url,options={}){const r=await fetch(API+url,{...options,headers:{...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...(token?{Authorization:'Bearer '+token}:{}),...options.headers}});if(!r.ok){const text=await r.text();throw new Error(r.status+': '+text.slice(0,200));}return r.status===204?null:r.json();}
+ async function request(url,options={}){const r=await fetch(API+url,{...options,headers:{...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...(token?{Authorization:'Bearer '+token}:{}),...options.headers}});const text=await r.text();let body=null;if(text){try{body=JSON.parse(text);}catch{body=null;}}if(!r.ok){throw new Error(body?.message||text||'Request failed ('+r.status+')');}return r.status===204||!text?null:body??text;}
  async function login(e){e.preventDefault();setBusy(true);setStatus('');try{if(mode==='register'){await request('/auth/register',{method:'POST',body:JSON.stringify({name,email,password})});setMode('login');setStatus('Account registered. Sign in now.');}else{const data=await request('/auth/login',{method:'POST',body:JSON.stringify({email,password})});setToken(data.token);setPassword('');}}catch(e){setStatus(e.message)}finally{setBusy(false)}}
  async function analyze(e){e.preventDefault();setBusy(true);setStatus('');try{if(!file)throw new Error('Select PDF or DOCX');const form=new FormData();form.append('file',file);form.append('jobDescription',jd);setReport(await request('/analysis/analyze',{method:'POST',body:form}));await historyLoad();}catch(e){setStatus(e.message)}finally{setBusy(false)}}
  async function historyLoad(){try{setHistory(await request('/analysis/history'));}catch(e){setStatus(e.message)}}

@@ -7,6 +7,6 @@ if errorlevel 1 (
  pause
  exit /b 1
 )
-echo Starting Resume Analyzer at http://localhost:8080
+echo Starting Resume Analyzer at http://localhost:8081
 mvn spring-boot:run
 pause

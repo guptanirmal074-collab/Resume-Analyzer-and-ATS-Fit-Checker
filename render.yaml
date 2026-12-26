@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: resume-analyzer-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    disk:
+      name: resume-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
